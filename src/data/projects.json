@@ -1,7 +1,7 @@
 {
-  "tagline": "Things I build after 11pm.",
   "cmdtempo": {
     "name": "cmdtempo.dev",
+    "kicker": "Side hustle, a start-up I did",
     "blurb": "[What it does and who it's for, in one or two lines.]",
     "href": "https://cmdtempo.dev",
     "stack": "[stack]",
@@ -23,8 +23,5 @@
         "href": "https://mbappetizer.substack.com/"
       }
     ]
-  },
-  "calefareTeaser": {
-    "blurb": "Ads, shows and the occasional guy in the background. Blink and you'll miss me."
   }
 }

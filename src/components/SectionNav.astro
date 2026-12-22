@@ -1,0 +1,169 @@
+---
+import { url } from '../lib/url';
+import home from '../data/home.json';
+
+interface Props {
+  /** Slug of the current section (its href without the slash), e.g. "gym". */
+  current: string;
+}
+const { current } = Astro.props;
+
+const ICONS: Record<string, string> = {
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  gym: '<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>',
+  sports: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  game: '<path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3"/>',
+  code: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h6"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',
+  film: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+  play: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+  work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+  edu: '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+  life: '<path d="M12 3v18M14 6h6M4 12h6M14 18h4"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
+};
+const TINT: Record<string, string> = { love: '#E9DFD6', made: '#DCE2E8', work: '#DCE3D9', life: '#E0DDE8' };
+const svg = (k: string) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] ?? ''}</svg>`;
+
+const items = home.items.map((it) => ({
+  title: it.title, icon: it.icon, tint: TINT[it.g] ?? '#E9DFD6',
+  slug: it.href.replace(/\/+$/, ''),
+  link: /^(https?:|#)/.test(it.href) ? it.href : url(it.href),
+}));
+---
+
+<div class="sn-spacer" aria-hidden="true"></div>
+<nav class="section-nav" id="section-nav" aria-label="Jump to another part" data-current={current}>
+  <button type="button" class="sn-arrow sn-left" id="sn-left" aria-label="Scroll left" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="sn-scroll" id="sn-scroll">
+    {
+      items.map((it) => (
+        <a
+          class={`sn-item${it.slug === current ? ' on' : ''}`}
+          href={it.link}
+          style={`--t:${it.tint}`}
+          data-label={it.title}
+          aria-label={it.title}
+          aria-current={it.slug === current ? 'page' : undefined}
+        >
+          <span class="sn-ic" set:html={svg(it.icon)} />
+        </a>
+      ))
+    }
+  </div>
+  <button type="button" class="sn-arrow sn-right" id="sn-right" aria-label="Scroll right" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</nav>
+<div class="sn-tip" id="sn-tip" role="status" aria-hidden="true"></div>
+
+<style>
+  .sn-spacer { height: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  .section-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: rgba(248, 247, 244, .94);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .sn-scroll {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    padding: 10px 16px; max-width: 1280px; margin: 0 auto;
+    scroll-snap-type: x proximity; scroll-behavior: smooth;
+  }
+  .sn-scroll::-webkit-scrollbar { display: none; }
+  .sn-item {
+    position: relative; flex: 0 0 auto; scroll-snap-align: center;
+    display: flex; align-items: center; justify-content: center;
+    width: 54px; height: 54px;
+    border-radius: 14px; border: 2px solid transparent;
+    color: var(--ink); text-decoration: none; background: transparent;
+    transition: background .18s ease;
+  }
+  .sn-item .sn-ic { display: flex; color: var(--ink); }
+  /* icons are injected via set:html, so the svg rule must be :global to apply */
+  .sn-ic :global(svg) { width: 23px; height: 23px; display: block; }
+  .sn-item:hover { background: var(--t); }
+  .sn-item.on { background: var(--t); border-color: var(--ink); }
+
+  /* floating tooltip (fixed, so the scroll strip never clips it) */
+  .sn-tip {
+    position: fixed; z-index: 35; transform: translate(-50%, -100%);
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--ink); color: var(--surface);
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+    pointer-events: none; opacity: 0;
+    transition: opacity .18s ease;
+  }
+  .sn-tip.show { opacity: 1; }
+
+  /* edge arrows: appear on hover when the strip overflows */
+  .sn-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 50%; cursor: pointer;
+    background: var(--ink); color: var(--surface);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease;
+  }
+  .sn-arrow svg { width: 20px; height: 20px; }
+  .sn-left { left: 10px; }
+  .sn-right { right: 10px; }
+  .section-nav.scrollable:hover .sn-arrow,
+  .section-nav.scrollable:focus-within .sn-arrow { opacity: 1; pointer-events: auto; }
+  .sn-arrow:disabled { opacity: 0 !important; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) { .sn-item, .sn-tip, .sn-arrow, .sn-scroll { transition: none; scroll-behavior: auto; } }
+</style>
+
+<script>
+  const nav = document.getElementById('section-nav')!;
+  const scroller = document.getElementById('sn-scroll')!;
+  const tip = document.getElementById('sn-tip')!;
+  const leftBtn = document.getElementById('sn-left') as HTMLButtonElement;
+  const rightBtn = document.getElementById('sn-right') as HTMLButtonElement;
+  const items = Array.from(scroller.querySelectorAll<HTMLElement>('.sn-item'));
+
+  // Returning to the room zooms out from whichever section you're on now.
+  const current = nav.dataset.current;
+  if (current) { try { sessionStorage.setItem('room-return', current); } catch { /* ignore */ } }
+
+  // Centre the current item.
+  const active = scroller.querySelector<HTMLElement>('.sn-item.on');
+  if (active) scroller.scrollLeft = active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2;
+
+  // Floating tooltip on hover / focus.
+  function showTip(el: HTMLElement) {
+    const r = el.getBoundingClientRect();
+    tip.textContent = el.dataset.label ?? '';
+    tip.style.left = `${r.left + r.width / 2}px`;
+    tip.style.top = `${r.top - 6}px`;
+    tip.classList.add('show');
+  }
+  const hideTip = () => tip.classList.remove('show');
+  items.forEach((el) => {
+    el.addEventListener('mouseenter', () => showTip(el));
+    el.addEventListener('focus', () => showTip(el));
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('blur', hideTip);
+  });
+  scroller.addEventListener('scroll', hideTip, { passive: true });
+
+  // Overflow arrows.
+  function updateArrows() {
+    const scrollable = scroller.scrollWidth > scroller.clientWidth + 2;
+    nav.classList.toggle('scrollable', scrollable);
+    leftBtn.disabled = scroller.scrollLeft <= 1;
+    rightBtn.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;
+  }
+  const page = () => Math.max(160, scroller.clientWidth * 0.7);
+  leftBtn.addEventListener('click', () => scroller.scrollBy({ left: -page() }));
+  rightBtn.addEventListener('click', () => scroller.scrollBy({ left: page() }));
+  scroller.addEventListener('scroll', updateArrows, { passive: true });
+  addEventListener('resize', updateArrows);
+  updateArrows();
+</script>

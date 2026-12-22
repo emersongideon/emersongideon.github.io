@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import Collage from '../../components/Collage.astro';
 import Photo from '../../components/Photo.astro';
 import photography from '../../data/photography.json';
@@ -25,6 +26,9 @@ const photo = (file: string) => (file ? photoGlob[`../../assets/photography/${fi
   <section class="wrap intro">
     <div class="story">
       {photography.story.map((p) => <p>{p}</p>)}
+      {photography.instagram && (
+        <a class="ig-link" href={photography.instagram} target="_blank" rel="noopener noreferrer">Follow @emzventures on Instagram →</a>
+      )}
     </div>
     <dl class="kit">
       {
@@ -52,12 +56,15 @@ const photo = (file: string) => (file ? photoGlob[`../../assets/photography/${fi
       </section>
     ))
   }
+  <SectionNav current="photography" />
 </Layout>
 
 <style>
   .intro { display: flex; flex-wrap: wrap; gap: 48px 80px; padding-top: 88px; padding-bottom: 72px; }
   .story { flex: 2 1 520px; max-width: 720px; display: flex; flex-direction: column; gap: 22px; }
   .story p { margin: 0; font-size: 21px; line-height: 1.65; color: var(--ink-2); }
+  .ig-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--surface); text-decoration: none; font-weight: 700; }
+  .ig-link:hover { background: #000; color: var(--surface); }
   .kit { flex: 1 1 220px; margin: 0; display: flex; flex-direction: column; gap: 24px; }
   .kit div { border-top: 1px solid var(--line); padding-top: 14px; }
   .kit dt { font-size: 14px; color: var(--muted); }

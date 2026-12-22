@@ -7,16 +7,76 @@
     "[Keep going: when bass came in, first time playing on stage, what music means to you now.]"
   ],
   "bigNights": {
-    "mv": { "yt": "", "title": "ThatsWorship, [Song title]", "subtitle": "an original, on bass", "spotify": "" },
+    "mv": { "yt": "CrYt0FM4JUY", "title": "ThatsWorship, Be Lifted High", "subtitle": "Played bass.", "spotify": "https://open.spotify.com/track/55saycAB30aExpwYgICahC" },
     "gigs": [
-      { "title": "ThatsWorship worship night", "year": "[YYYY]", "photo": "" },
-      { "title": "FOPX night", "year": "[YYYY]", "photo": "" }
+      { "title": "ThatsWorship worship night", "year": "[YYYY]", "photo": "" }
     ]
   },
+  "worship": {
+    "title": "ThatsWorship",
+    "groups": [
+      {
+        "name": "First ever worship night",
+        "videos": [
+          { "yt": "kSOAbnu8HNI" },
+          { "yt": "jSDCXRMNsn4", "start": 978 },
+          { "yt": "ChOrDgBS19E", "start": 35 },
+          { "yt": "cIzfBJUaHn0" }
+        ]
+      },
+      {
+        "name": "ThatsWorship Sessions",
+        "videos": [
+          { "yt": "mcr-RynKCJY" },
+          { "yt": "yy0d2SaMp7M" }
+        ]
+      }
+    ]
+  },
+  "band": {
+    "name": "Pasturique",
+    "blurb": "[One line about the band, how it started, what you play.]",
+    "link": "https://www.facebook.com/pasturiquemusic",
+    "videos": [
+      { "fb": "https://www.facebook.com/pasturiquemusic/videos/1824255467640776/", "title": "[Song or set]", "poster": "" },
+      { "fb": "https://www.facebook.com/pasturiquemusic/videos/1785476028185387/", "title": "[Song or set]", "poster": "" }
+    ]
+  },
+  "_jams_note": "Set `yt` to a YouTube id to embed from YouTube (reliable); otherwise `fb` is used. Facebook only embeds videos from public Pages, not personal profiles or private videos.",
   "jams": [
-    { "fb": "https://www.facebook.com/kan.z.jun/videos/10216162838199647/", "title": "Live gig" },
-    { "fb": "https://www.facebook.com/kan.z.jun/videos/2666092326868995/", "title": "Jam session" },
-    { "fb": "https://www.facebook.com/northern.hills.sg/videos/500429860551019/", "title": "Live gig" }
+    { "yt": "", "fb": "https://www.facebook.com/kan.z.jun/videos/10216162838199647/", "title": "Live gig", "poster": "" },
+    { "yt": "", "fb": "https://www.facebook.com/kan.z.jun/videos/2666092326868995/", "title": "Jam session", "poster": "" },
+    { "yt": "", "fb": "https://www.facebook.com/northern.hills.sg/videos/500429860551019/", "title": "Live gig", "poster": "" },
+    { "yt": "", "fb": "https://www.facebook.com/emersongideon/videos/10156151624495222/", "title": "Live set", "poster": "" },
+    { "yt": "", "fb": "https://www.facebook.com/northern.hills.sg/videos/1548791598512793/", "title": "Live gig", "poster": "" }
+  ],
+  "cause": {
+    "title": "Playing for a cause",
+    "items": [
+      {
+        "fb": "https://www.facebook.com/thegoodguyde/videos/177066886264098/",
+        "title": "International Day of Happiness, 2018",
+        "note": "We brought goodies to less-privileged elderly and special-needs kids, and I played guitar.",
+        "poster": "",
+        "link": ""
+      },
+      {
+        "fb": "https://www.facebook.com/reel/1413364068673676",
+        "title": "Kaplan feature, Rui Jun's story",
+        "note": "I played for this Kaplan feature on Rui Jun, a kidney-failure survivor furthering her studies on a scholarship.",
+        "poster": "",
+        "link": "https://www.straitstimes.com/singapore/education/kidney-failure-didnt-quell-her-desire-to-upgrade"
+      }
+    ]
+  },
+  "featured": [
+    { "url": "https://www.instagram.com/p/CNuQQ0GBCpZ/", "title": "NTUC Youth", "note": "On making music even amid a heavy engineering workload." }
+  ],
+  "instagram": [
+    { "url": "https://www.instagram.com/p/BGWiwGvSBi2CJpmSYHbh0cmB1h5gSHgqRgG7640/", "title": "Busking" },
+    { "url": "https://www.instagram.com/reel/DCHWLtriZP_/", "title": "With Hannah" },
+    { "url": "https://www.instagram.com/p/BXIrJd5FwzO3fT51PZoKqBKLmdb67vkKrjRxsg0/", "title": "Pasturique, first performance" },
+    { "url": "https://www.instagram.com/p/CSMGA18sOX_/", "title": "NTUC National Day 2021", "note": "Played for the National Day message video." }
   ],
   "memoriesIntro": "Teachers' Day, OCS socials, weddings.",
   "memories": [

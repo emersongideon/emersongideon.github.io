@@ -1,17 +1,17 @@
 {
-  "_note": "Collage hero: src/assets/gaming/collage/. Clips: YouTube ids. No design existed for this page; built on the Music pattern for review.",
-  "tagline": "Valorant and FIFA. Sleep is optional.",
+  "_note": "Collage hero: src/assets/gaming/collage/. Clips: YouTube ids or Medal (embeds coming later).",
+  "tagline": "Valorant and FIFA now. It was a long road here.",
+  "medal": "https://medal.tv/u/emersongideon",
   "story": [
-    "[How you got into gaming, the game that started it, who you play with.]",
-    "[What you are grinding now, and the one highlight you will not stop talking about.]"
+    "It started in the primary school computer lab, sneaking games of Pokemon Crater and BattleOn between lessons.",
+    "The first one I properly fell into was DAL, Darkness and Light. Then came the long run: DotA, GunZ, and Counter-Strike.",
+    "These days it's Valorant and FIFA, and sleep is still optional.",
+    "The funny part: I never got into League of Legends, even after a year running game operations for it at Garena."
   ],
+  "history": ["Pokemon Crater", "BattleOn", "DAL", "DotA", "GunZ", "Counter-Strike", "Valorant", "FIFA"],
   "games": [
     { "title": "Valorant", "detail": "[Rank, main agent]" },
     { "title": "FIFA", "detail": "[Club, favourite mode]" }
   ],
-  "clips": [
-    { "yt": "", "title": "[Clip title]" },
-    { "yt": "", "title": "[Clip title]" },
-    { "yt": "", "title": "[Clip title]" }
-  ]
+  "clips": []
 }

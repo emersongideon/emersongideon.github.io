@@ -1,31 +1,43 @@
 ---
+import { Image } from 'astro:assets';
+
 interface Props {
   /** Full Facebook video URL. */
   href: string;
   title: string;
+  /** Optional poster image shown before the video loads (FB has no public thumbnail). */
+  poster?: ImageMetadata;
 }
-const { href, title } = Astro.props;
+const { href, title, poster } = Astro.props;
 const src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(href)}&show_text=false`;
 ---
 
 <!-- Click-to-load Facebook video: nothing loads until the user asks for it. -->
-<div class="fbv" data-src={src} data-title={title}>
+<div class={`fbv${poster ? ' has-poster' : ''}`} data-src={src} data-title={title}>
   <button type="button" class="fbv-btn" aria-label={`Play video: ${title}`}>
+    {poster && <Image src={poster} alt="" widths={[480, 800]} sizes="(max-width:760px) 100vw, 560px" class="fbv-poster" />}
     <span class="fbv-play" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
     </span>
-    <span class="fbv-cap">Play video</span>
+    {!poster && <span class="fbv-cap">Play video</span>}
   </button>
 </div>
 
 <style>
   .fbv { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--dark); }
   .fbv-btn { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; color: var(--dark-ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .fbv-play { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+  .fbv-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* darken the poster a touch so the play button stays legible */
+  .fbv.has-poster .fbv-btn::before { content: ''; position: absolute; inset: 0; background: rgba(12, 12, 14, .25); transition: background .2s ease; }
+  .fbv.has-poster .fbv-btn:hover::before { background: rgba(12, 12, 14, .12); }
+  .fbv-play { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .18); transition: transform .2s ease, background .2s ease; }
+  .fbv.has-poster .fbv-play { background: rgba(12, 12, 14, .55); }
   .fbv-play svg { width: 26px; height: 26px; margin-left: 2px; }
-  .fbv-btn:hover .fbv-play { background: rgba(255, 255, 255, .24); }
-  .fbv-cap { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+  .fbv-btn:hover .fbv-play { background: rgba(255, 255, 255, .28); transform: scale(1.06); }
+  .fbv.has-poster .fbv-btn:hover .fbv-play { background: rgba(12, 12, 14, .7); }
+  .fbv-cap { position: relative; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
   .fbv :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  @media (prefers-reduced-motion: reduce) { .fbv-play { transition: none; } }
 </style>
 
 <script>

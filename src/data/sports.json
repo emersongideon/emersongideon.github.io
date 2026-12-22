@@ -18,13 +18,26 @@
     },
     "photos": ["", "", "", ""]
   },
+  "dance": {
+    "subtitle": "Hall dance in NTU.",
+    "videos": [
+      { "yt": "iEa4OYZKitc", "title": "[Showcase / production name]" }
+    ]
+  },
+  "hyrox": {
+    "subtitle": "Two races, both in a group, both basically on a dare.",
+    "races": [
+      { "title": "The last-minute sub", "note": "I was hanging out with a friend on race day when he told me his teammate was injured and needed a sub. So I jumped in with zero training. My stations were ski erg and farmer's carry." },
+      { "title": "No gym, no problem (apparently)", "note": "Burpees and wall balls, except I hadn't even started going to the gym. My entire prep was air squats and exactly one wall ball practice. 100 straight wall balls was absolute hell. Did it anyway." }
+    ]
+  },
   "snowboarding": {
     "subtitle": "Professionally falling down mountains since [YYYY].",
     "resorts": ["[Resort, Country]", "[Resort, Country]", "[Resort, Country]"],
     "photos": ["", "", "", "", "", ""]
   },
   "other": [
-    { "sport": "Wushu", "detail": "[team, years]", "clip": "https://www.facebook.com/yuan.xia.14/videos/501275739371/?idorvanity=194461310578703" },
+    { "sport": "Wushu", "detail": "[team, years]", "clip": "https://www.facebook.com/yuan.xia.14/videos/501275739371/?idorvanity=194461310578703", "clipPoster": "" },
     { "sport": "[Sport]", "detail": "[team, years]", "photo": "" },
     { "sport": "[Sport]", "detail": "[team, years]", "photo": "" },
     { "sport": "[Sport]", "detail": "[team, years]", "photo": "" }

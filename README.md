@@ -39,7 +39,7 @@ Each change below is a data edit, then (for photos) a file drop. Commit and push
 Videos are never committed; they are referenced by id or URL.
 
 - **YouTube** (default): put the id in the data file, e.g. Calefare `"yt": "dQw4w9WgXcQ"`, plus `"start"` in seconds to jump to your moment. Loads only on click.
-- **Facebook**: put the full video URL in a `"fb"` field (used by Music jams, the Thailand clip in Countries, wushu in Sports).
+- **Facebook**: put the full video URL in a `"fb"` field (used by Music jams, the Thailand clip in Countries, wushu in Sports). Facebook gives no public thumbnail, so to show a preview instead of a dark card, drop a screenshot in the same page's `src/assets/<page>/` folder and name it in the item's `"poster"` field. YouTube thumbnails load automatically; no poster needed.
 
 ### A life event
 

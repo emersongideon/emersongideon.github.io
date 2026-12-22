@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import { url } from '../../lib/url';
 import life from '../../data/life.json';
 
@@ -102,6 +103,7 @@ const events = await Promise.all(
       </div>
     </aside>
   </section>
+  <SectionNav current="life" />
 </Layout>
 
 <style>

@@ -1,0 +1,20 @@
+{
+  "_note": "The 3D home. `id` matches a home.json item (its href without the slash). `builder` names a draw function in the room page. pos is [x,z] on the floor; half is the collision half-extent [x,z]. Card content comes from home.json so it stays in one place.",
+  "half": 10,
+  "objects": [
+    { "id": "life", "builder": "calendar", "pos": [0, -9.4], "half": [1.4, 0.3] },
+    { "id": "countries", "builder": "globe", "pos": [-6.5, -6], "half": [1, 1] },
+    { "id": "music", "builder": "guitar", "pos": [-8, -1], "half": [0.9, 1.3] },
+    { "id": "gym", "builder": "dumbbell", "pos": [-6, 5], "half": [1.2, 0.7] },
+    { "id": "sports", "builder": "football", "pos": [-1.5, 6.5], "half": [0.8, 0.8] },
+    { "id": "photography", "builder": "camera", "pos": [-3, 0.5], "half": [0.9, 0.7] },
+    { "id": "gaming", "builder": "controller", "pos": [2, 1], "half": [0.9, 0.6] },
+    { "id": "cmdtempo", "builder": "laptop", "pos": [6.5, -5.5], "half": [0.9, 0.7] },
+    { "id": "data-journalism", "builder": "chart", "pos": [8, 2], "half": [0.9, 0.9] },
+    { "id": "on-screen", "builder": "clapperboard", "pos": [5, -1.5], "half": [0.9, 0.7] },
+    { "id": "hojiakbo", "builder": "cup", "pos": [3, 6], "half": [0.7, 0.7] },
+    { "id": "work", "builder": "deskpc", "pos": [-2.5, -6.5], "half": [1.8, 1.0] },
+    { "id": "education", "builder": "books", "pos": [4, -6.5], "half": [1.1, 0.8] }
+  ],
+  "locked": { "builder": "door", "pos": [-9.5, -5], "label": "??? (coming later)" }
+}

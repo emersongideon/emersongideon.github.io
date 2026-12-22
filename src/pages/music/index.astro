@@ -1,10 +1,12 @@
 ---
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import Collage from '../../components/Collage.astro';
 import Photo from '../../components/Photo.astro';
 import LiteYouTube from '../../components/LiteYouTube.astro';
 import FbVideo from '../../components/FbVideo.astro';
+import IgPost from '../../components/IgPost.astro';
 import music from '../../data/music.json';
 
 const collageGlob = import.meta.glob<{ default: ImageMetadata }>(
@@ -37,13 +39,13 @@ const photo = (file: string) => (file ? photoGlob[`../../assets/music/${file}`]?
         ) : (
           <Photo ratio="21/9" label="[MV STILL]" alt="Music video still" />
         )}
-        <figcaption>
+        <figcaption class="mv-cap">
           <span>
-            <span class="cap-title">{music.bigNights.mv.title}</span><br />
+            <span class="cap-title">{music.bigNights.mv.title}</span>
             <span class="cap-sub">{music.bigNights.mv.subtitle}</span>
           </span>
           {music.bigNights.mv.spotify && (
-            <a class="pill-light" href={music.bigNights.mv.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
+            <a class="pill-dark" href={music.bigNights.mv.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
           )}
         </figcaption>
       </figure>
@@ -59,14 +61,104 @@ const photo = (file: string) => (file ? photoGlob[`../../assets/music/${file}`]?
     </div>
   </section>
 
+  {music.worship && (
+    <section class="wrap block" aria-labelledby="tw-h">
+      <h2 id="tw-h">{music.worship.title}</h2>
+      {music.worship.groups.map((g) => (
+        <div class="tw-group">
+          <h3 class="tw-name">{g.name}</h3>
+          <div class="tw-grid">
+            {g.videos.map((v) => (
+              <figure class="tw-vid">
+                <LiteYouTube id={v.yt} title={g.name} start={v.start} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {music.band && (
+    <section class="wrap block" aria-labelledby="band-h">
+      <div class="block-head">
+        <h2 id="band-h">{music.band.name}, my band</h2>
+        <a href={music.band.link} target="_blank" rel="noopener noreferrer">Follow the band →</a>
+      </div>
+      <p class="band-blurb">{music.band.blurb}</p>
+      <div class="jam-grid">
+        {music.band.videos.map((v) => (
+          <figure class="jam">
+            {v.yt ? <LiteYouTube id={v.yt} title={v.title} /> : <FbVideo href={v.fb} title={v.title} poster={photo(v.poster)} />}
+            <figcaption>{v.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
   {music.jams && music.jams.length > 0 && (
     <section class="wrap block" aria-labelledby="jam-h">
       <h2 id="jam-h">Jams and gigs</h2>
       <div class="jam-grid">
         {music.jams.map((j) => (
           <figure class="jam">
-            <FbVideo href={j.fb} title={j.title} />
+            {j.yt ? <LiteYouTube id={j.yt} title={j.title} /> : <FbVideo href={j.fb} title={j.title} poster={photo(j.poster)} />}
             <figcaption>{j.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {music.cause && (
+    <section class="wrap block" aria-labelledby="cause-h">
+      <h2 id="cause-h">{music.cause.title}</h2>
+      <div class="jam-grid">
+        {music.cause.items.map((v) => (
+          <figure class="jam cause-item">
+            {v.yt ? <LiteYouTube id={v.yt} title={v.title} /> : <FbVideo href={v.fb} title={v.title} poster={photo(v.poster)} />}
+            <figcaption>
+              <span class="cause-title">{v.title}</span>
+              <span class="cause-note">{v.note}</span>
+              {v.link && (
+                <a class="cause-link" href={v.link} target="_blank" rel="noopener noreferrer">Read her story →</a>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {music.featured && music.featured.length > 0 && (
+    <section class="wrap block" aria-labelledby="feat-h">
+      <h2 id="feat-h">Featured</h2>
+      <div class="ig-grid">
+        {music.featured.map((f) => (
+          <figure class="ig-item">
+            <IgPost url={f.url} title={f.title} />
+            <figcaption>
+              <span class="ig-title">{f.title}</span>
+              {f.note && <span class="ig-note">{f.note}</span>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {music.instagram && music.instagram.length > 0 && (
+    <section class="wrap block" aria-labelledby="ig-h">
+      <h2 id="ig-h">On Instagram</h2>
+      <div class="ig-grid">
+        {music.instagram.map((p) => (
+          <figure class="ig-item">
+            <IgPost url={p.url} title={p.title} />
+            <figcaption>
+              <span class="ig-title">{p.title}</span>
+              {p.note && <span class="ig-note">{p.note}</span>}
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -117,6 +209,7 @@ const photo = (file: string) => (file ? photoGlob[`../../assets/music/${file}`]?
         : <span class="pill-outline">Watch my entry</span>}
     </div>
   </section>
+  <SectionNav current="music" />
 </Layout>
 
 <style>
@@ -149,10 +242,36 @@ const photo = (file: string) => (file ? photoGlob[`../../assets/music/${file}`]?
 
   .pill-light { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--dark-ink); color: var(--dark); text-decoration: none; font-weight: 600; font-size: 15px; }
 
+  /* MV now embeds a video, so its caption sits below, not over the player */
+  .mv { box-shadow: none; background: none; border-radius: 0; overflow: visible; }
+  .mv :global(.lyt) { border-radius: 18px; }
+  .mv-cap { position: static; padding: 14px 0 0; background: none; color: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .mv-cap .cap-title { font-size: 26px; }
+  .mv-cap .cap-sub { display: block; margin-top: 4px; font-family: var(--serif); font-size: 17px; color: var(--muted); }
+  .pill-dark { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--surface); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .pill-dark:hover { background: #000; color: var(--surface); }
+
+  .tw-group { margin-top: 28px; }
+  .tw-name { margin: 0 0 16px; font-size: 22px; font-weight: 900; letter-spacing: -.01em; }
+  .tw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .tw-vid { margin: 0; }
+  .tw-vid :global(.lyt) { border-radius: 16px; }
+
+  .ig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 20px; align-items: start; }
+  .ig-item { margin: 0; }
+  .ig-item figcaption { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-weight: 600; }
+  .ig-title { font-size: 16px; font-weight: 700; }
+  .ig-note { font-size: 14px; font-weight: 400; color: var(--muted); }
+
+  .band-blurb { margin: 0 0 24px; font-family: var(--serif); font-size: 22px; color: var(--ink-2); max-width: 680px; }
   .jam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .jam { position: static; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
   .jam :global(.fbv) { border-radius: 18px; }
   .jam figcaption { position: static; padding: 10px 0 0; background: none; color: var(--ink); display: block; font-size: 16px; font-weight: 600; }
+  .cause-item figcaption { display: flex; flex-direction: column; gap: 6px; }
+  .cause-title { font-size: 16px; font-weight: 700; }
+  .cause-note { font-size: 15px; font-weight: 400; color: var(--ink-2); line-height: 1.5; }
+  .cause-link { font-size: 15px; font-weight: 600; }
 
   .dark { background: var(--dark); color: var(--dark-ink); padding: 72px 0 80px; }
   .dark h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 56px; letter-spacing: -.02em; }

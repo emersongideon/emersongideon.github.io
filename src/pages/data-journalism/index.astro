@@ -1,0 +1,47 @@
+---
+import Layout from '../../components/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
+import p from '../../data/projects.json';
+
+const dj = p.dataJournalism;
+---
+
+<Layout title="Data journalism">
+  <PageHeader crumbs={[{ label: 'Emerson Ng', href: '' }, { label: 'Data journalism' }]} />
+
+  <section class="wrap hero">
+    <h1>Data<br />journalism<span class="dot">.</span></h1>
+    <p>{dj.intro}</p>
+  </section>
+
+  <section class="wrap grid">
+    {
+      dj.pieces.map((d) => (
+        <a class="dj" href={d.href} target="_blank" rel="noopener noreferrer">
+          <span class="dj-tag">{d.tag}</span>
+          <span class="dj-title">{d.title}</span>
+          <span class="dj-blurb">{d.blurb}</span>
+          <span class="dj-go" aria-hidden="true">Read →</span>
+        </a>
+      ))
+    }
+  </section>
+  <SectionNav current="data-journalism" />
+</Layout>
+
+<style>
+  .hero { padding-top: 40px; padding-bottom: 40px; }
+  .hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(64px, 11vw, 128px); line-height: .9; letter-spacing: -.035em; }
+  .dot { color: var(--accent); }
+  .hero p { margin: 24px 0 0; font-size: clamp(18px, 2.4vw, 22px); line-height: 1.55; color: var(--ink-2); max-width: 680px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding-bottom: 120px; }
+  .dj { display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+  .dj:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(30, 28, 24, .12); color: var(--ink); }
+  .dj-tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--t-made); color: #3B5670; }
+  .dj-title { font-size: 34px; font-weight: 900; letter-spacing: -.02em; }
+  .dj-blurb { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .dj-go { margin-top: auto; color: var(--accent); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .dj { transition: none; } }
+</style>

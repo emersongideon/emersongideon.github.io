@@ -19,9 +19,9 @@
     { "title": "Grandpa tries bubble tea", "source": "Mothership", "kind": "article", "href": "https://mothership.sg/2020/06/grandpa-tries-bubble-tea/" },
     { "title": "Dalgona coffee reel", "source": "Instagram", "kind": "reel", "href": "https://www.instagram.com/reel/CBVGTprnom0/" },
     { "title": "Hojiakbo reel", "source": "Facebook", "kind": "reel", "href": "https://www.facebook.com/reel/2605701589685117" },
-    { "title": "Featured on Netflix, 2020", "source": "Netflix", "kind": "video", "fb": "https://www.facebook.com/NetflixSG/videos/1282769658766309/" },
+    { "title": "Featured on Netflix, 2020", "source": "Netflix", "kind": "video", "fb": "https://www.facebook.com/NetflixSG/videos/1282769658766309/", "poster": "" },
     { "title": "[Post caption]", "source": "Facebook", "kind": "post", "fbPost": "https://www.facebook.com/share/p/19MFp3pj9g/" },
-    { "title": "[Video title]", "source": "NECDC", "kind": "video", "fb": "https://www.facebook.com/NECDC/videos/263731544799246/" }
+    { "title": "[Video title]", "source": "NECDC", "kind": "video", "fb": "https://www.facebook.com/NECDC/videos/263731544799246/", "poster": "" }
   ],
   "memory": { "name": "Grandpa", "years": "[YYYY] – [YYYY]" }
 }

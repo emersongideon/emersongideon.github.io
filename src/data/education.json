@@ -1,12 +1,26 @@
 {
   "tagline": "Where I learned things. Some of them I even remember.",
   "schools": [
-    { "period": "[YYYY] – [YYYY]", "name": "[Secondary school]", "note": "[CCA, highlight, or the thing you got in trouble for]" },
-    { "period": "[YYYY] – [YYYY]", "name": "[JC / Poly]", "note": "[Course, highlight]" },
-    { "period": "[YYYY] – [YYYY]", "name": "[University], [Degree]", "note": "[Focus, final-year project, honours]", "highlight": true }
+    { "period": "2016 – 2020", "name": "Nanyang Technological University", "note": "Renaissance Engineering Programme. BEng Civil Engineering, First Class Honours (4.73/5.0), and MSc Technology Management (4.15/5.0). Sportsman of the Year and Hall 8 Full Colours.", "highlight": true },
+    { "period": "2018 – 2019", "name": "University of California, Berkeley", "note": "A year abroad with the REP. Civil engineering, jazz under clarinettist Ben Goldberg, and life in International House." },
+    { "period": "2017", "name": "Peter the Great St Petersburg Polytechnic University", "note": "Summer school in Space Technologies, on the SPbPU scholarship." },
+    { "period": "2012 – 2013", "name": "Meridian Junior College", "note": "GCE A Levels, 5 distinctions. Valedictorian of the Class of 2013 and House Captain. Professor Tan Teck Meng Scholarship and Edusave Character Award." },
+    { "period": "2007 – 2011", "name": "Temasek Secondary School", "note": "GCE O Levels, 5 distinctions. Vice Captain of Wushu and a Peer Support Leader." },
+    { "period": "[YYYY] – [YYYY]", "name": "Coral Primary School", "note": "Where it all started." }
   ],
+  "feature": {
+    "title": "HEY! Magazine cover story",
+    "note": "The Renaissance Engineering Programme cover story, Jan-Feb 2018.",
+    "images": ["hey-issue-35-1.jpg", "hey-issue-35-2.jpg"],
+    "href": "https://ebook.ntu.edu.sg/hey-issue-35.html"
+  },
   "courses": [
-    { "name": "[Course]", "provider": "[Provider, YYYY]" },
-    { "name": "[Course]", "provider": "[Provider, YYYY]" }
+    { "name": "Photoshop CC 2020 Masterclass", "provider": "Udemy, 2020" },
+    { "name": "Excel Skills for Business", "provider": "Coursera, 2020" },
+    { "name": "Graphic Design", "provider": "Coursera, 2020" },
+    { "name": "Project Management and Strategic Thinking", "provider": "LinkedIn Learning, 2020" }
+  ],
+  "achievements": [
+    { "title": "1st, P&G Disrupt the Laundry Experience", "note": "First prize and a collaboration with P&G, for an automated laundry detergent dispenser. 2017.", "ig": "https://www.instagram.com/p/BQki6YijXio/" }
   ]
 }

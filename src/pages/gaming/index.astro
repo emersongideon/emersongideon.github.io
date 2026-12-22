@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import Collage from '../../components/Collage.astro';
 import LiteYouTube from '../../components/LiteYouTube.astro';
 import gaming from '../../data/gaming.json';
@@ -31,8 +32,30 @@ const clips = gaming.clips.filter((c) => c.yt);
           </div>
         ))
       }
+      {gaming.medal && (
+        <a class="medal-link" href={gaming.medal} target="_blank" rel="noopener noreferrer">
+          Clips on Medal →
+          <span class="medal-soon">more gaming videos coming here soon</span>
+        </a>
+      )}
     </div>
   </section>
+
+  {
+    gaming.history && gaming.history.length > 0 && (
+      <section class="wrap block" aria-labelledby="hist-h">
+        <h2 id="hist-h">The games, in order</h2>
+        <ol class="timeline">
+          {gaming.history.map((g, i) => (
+            <li>
+              <span class="t-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="t-name">{g}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 
   {
     clips.length > 0 && (
@@ -49,6 +72,7 @@ const clips = gaming.clips.filter((c) => c.yt);
       </section>
     )
   }
+  <SectionNav current="gaming" />
 </Layout>
 
 <style>
@@ -59,6 +83,14 @@ const clips = gaming.clips.filter((c) => c.yt);
   .game { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
   .g-title { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
   .g-detail { margin: 8px 0 0; color: var(--ink-2); }
+  .medal-link { display: flex; flex-direction: column; gap: 4px; background: var(--ink); color: var(--surface); border-radius: 20px; padding: 24px; text-decoration: none; font-size: 20px; font-weight: 700; }
+  .medal-link:hover { background: #000; color: var(--surface); }
+  .medal-soon { font-size: 13px; font-weight: 400; color: #B8B3A8; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .timeline li { display: flex; align-items: baseline; gap: 12px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .t-num { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .t-name { font-size: 18px; font-weight: 700; }
 
   .block { padding-bottom: 96px; }
   .block h2 { margin: 0 0 24px; font-family: var(--serif); font-weight: 400; font-size: 48px; letter-spacing: -.02em; }

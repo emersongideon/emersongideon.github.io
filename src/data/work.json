@@ -1,34 +1,24 @@
 {
-  "tagline": "[Job title] at [Company].",
-  "summary": "[One sentence on what you're good at, the line a recruiter should remember.]",
-  "lanes": [
-    { "label": "Army", "start": 0, "width": 18, "color": "#DAD6CE" },
-    { "label": "[Uni / Poly]", "start": 20, "width": 34, "color": "#DCE3D9" },
-    { "label": "[Role, Company]", "start": 56, "width": 44, "color": "#4F6D8A", "strong": true },
-    { "label": "Teaching guitar", "start": 28, "width": 40, "color": "#DCE2E8" },
-    { "label": "cmdtempo.dev", "start": 78, "width": 22, "color": "#E9E4D2" }
-  ],
-  "axis": ["[YYYY]", "[YYYY]", "[YYYY]", "[YYYY]", "now"],
-  "experience": [
+  "tagline": "The serious bit, told unseriously.",
+  "intro": "The tidy CV lives on LinkedIn. This is the actual story of how I got here.",
+  "linkedin": "https://www.linkedin.com/in/emersonng/",
+  "chapters": [
     {
-      "period": "[MMM YYYY] – now",
-      "role": "[Role]",
-      "company": "[Company]",
-      "points": ["[The result you're proudest of, with a number]", "[A second thing you owned]", "[A tool or skill you used a lot]"]
+      "title": "Bored into a gamble",
+      "body": "I started as a project manager at JTC. Decent job, but I was bored, and it bugged me that the only voices that counted were the older ones. So I went for five interviews until someone said yes. The yes was Garena, running operations for a game I had never actually played."
     },
     {
-      "period": "[MMM YYYY] – [MMM YYYY]",
-      "role": "[Role]",
-      "company": "[Company]",
-      "points": ["[Result]", "[Result]"]
+      "title": "The job with an expiry date",
+      "body": "Two months in, I was fairly sure Garena would lose League of Legends: Riot was taking publishing back in-house across Southeast Asia (it did, in January 2023). So my role had a shelf life. I stayed and enjoyed it anyway."
     },
     {
-      "period": "[YYYY] – [YYYY]",
-      "role": "Guitar teacher",
-      "company": "Freelance",
-      "points": ["[Students taught, levels]"]
+      "title": "Selling an app nobody loved",
+      "body": "When I left, I saw an Instagram story about a sales role and thought, why not. The app was pretty lousy, but I still closed two business owners and onboarded plenty more. Six months in I got out, just before it folded. The month after, the other sales rep stopped getting paid."
+    },
+    {
+      "title": "The fork in the road",
+      "body": "Then two offers arrived. One, set up by my old boss, was to move to KL and head the FIFA Mobile team at EA. A dream job. The other was a tiny, very early AI company called Quilt. I picked Quilt. I still wonder about the other road sometimes, but this is the one I'm on, and I'm glad I am."
     }
   ],
-  "skills": ["[Skill]", "[Skill]", "[Skill]", "[Skill]", "[Skill]", "[Skill]"],
   "email": "emerson.gideon.ng@gmail.com"
 }

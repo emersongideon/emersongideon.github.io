@@ -3,6 +3,7 @@ import { scaleLinear } from 'd3-scale';
 import { line } from 'd3-shape';
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import gym from '../../data/gym.json';
 import lifts from '../../data/lifts.json';
 
@@ -92,6 +93,7 @@ const gridY = [yMax, (yMin + yMax) / 2, yMin].map((v) => ({ v, py: y(v) }));
       }
     </div>
   </section>
+  <SectionNav current="gym" />
 </Layout>
 
 <style>

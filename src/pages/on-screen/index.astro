@@ -1,0 +1,114 @@
+---
+import Layout from '../../components/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
+import LiteYouTube from '../../components/LiteYouTube.astro';
+import IgPost from '../../components/IgPost.astro';
+import data from '../../data/onscreen.json';
+
+const { calefare, seeksophie, exchange } = data;
+---
+
+<Layout title="On screen">
+  <PageHeader crumbs={[{ label: 'Emerson Ng', href: '' }, { label: 'On screen' }]} />
+
+  <section class="wrap hero">
+    <h1>On<br />screen<span class="dot">.</span></h1>
+    <p>{data.tagline}</p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="cal-h">
+    <h2 id="cal-h">Calefare</h2>
+    <p class="blurb">{calefare.blurb}</p>
+    <div class="grid">
+      {
+        calefare.videos.map((v) => (
+          <figure>
+            {v.yt ? <LiteYouTube id={v.yt} title={v.title} start={v.start || undefined} /> : <div class="ph">[YouTube embed]</div>}
+            <figcaption>
+              <span class="c-title">{v.title}, {v.year}</span>
+              <span class="c-me">{v.me}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    {
+      calefare.instagram && calefare.instagram.length > 0 && (
+        <div class="ig-grid">
+          {calefare.instagram.map((p) => (
+            <figure>
+              <IgPost url={p.url} title={p.title} />
+              <figcaption class="ig-cap">
+                <span class="ig-title">{p.title}</span>
+                {p.note && <span class="ig-note">{p.note}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <section class="wrap block" aria-labelledby="ss-h">
+    <h2 id="ss-h">SeekSophie</h2>
+    <p class="blurb">{seeksophie.blurb}</p>
+    {
+      seeksophie.items && seeksophie.items.length > 0 ? (
+        <div class="ig-grid">
+          {seeksophie.items.map((p) => (
+            <figure>
+              <IgPost url={p.url} title={p.title} />
+              <figcaption class="ig-cap"><span class="ig-title">{p.title}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <a class="btn-dark" href={seeksophie.link} target="_blank" rel="noopener noreferrer">See SeekSophie →</a>
+      )
+    }
+  </section>
+
+  <section class="wrap block last" aria-labelledby="ex-h">
+    <h2 id="ex-h">Exchange</h2>
+    <p class="blurb">{exchange.blurb}</p>
+    <div class="single">
+      {exchange.yt ? <LiteYouTube id={exchange.yt} title="Exchange video" /> : <div class="ph">[video coming]</div>}
+    </div>
+  </section>
+  <SectionNav current="on-screen" />
+</Layout>
+
+<style>
+  .hero { padding-top: 40px; padding-bottom: 48px; }
+  .hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(80px, 13vw, 152px); line-height: .86; letter-spacing: -.035em; }
+  .dot { color: var(--accent); }
+  .hero p { margin: 24px 0 0; font-family: var(--serif); font-size: clamp(20px, 3vw, 28px); color: var(--ink-2); }
+
+  .block { padding-bottom: 72px; }
+  .block.last { padding-bottom: 120px; }
+  .block h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 48px; letter-spacing: -.02em; }
+  .blurb { margin: 0 0 24px; font-size: 18px; color: var(--ink-2); line-height: 1.55; max-width: 680px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 28px 20px; }
+  figure { margin: 0; }
+  .ph { aspect-ratio: 16/9; border-radius: 20px; background: #DEDAD2; border: 1px dashed #BDB8AE; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .grid figure :global(.lyt) { border-radius: 20px; }
+  .grid figcaption { margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+  .c-title { font-weight: 700; }
+  .c-me { padding: 2px 10px; border-radius: 999px; background: var(--t-love); font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+
+  .ig-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 20px; align-items: start; }
+  .ig-grid figure { margin: 0; }
+  .ig-cap { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+  .ig-title { font-size: 16px; font-weight: 700; }
+  .ig-note { font-size: 14px; color: var(--muted); }
+
+  .btn-dark { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--surface); text-decoration: none; font-weight: 700; }
+  .btn-dark:hover { background: #000; color: var(--surface); }
+  .single { max-width: 720px; }
+  .single :global(.lyt) { border-radius: 20px; }
+
+  @media (max-width: 760px) { .block h2 { font-size: 36px; } }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

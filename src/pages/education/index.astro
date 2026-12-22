@@ -1,7 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import edu from '../../data/education.json';
+
+const glob = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/education/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const featureImages = (edu.feature?.images ?? [])
+  .map((f) => glob[`../../assets/education/${f}`]?.default)
+  .filter(Boolean) as ImageMetadata[];
 ---
 
 <Layout title="Education">
@@ -28,6 +38,43 @@ import edu from '../../data/education.json';
     </ol>
   </section>
 
+  {edu.feature && featureImages.length > 0 && (
+    <section class="wrap block" aria-labelledby="feat-h">
+      <h2 id="feat-h" class="section-h">Featured</h2>
+      <figure class="feature">
+        <div class="feature-pages">
+          {featureImages.map((img) => (
+            <a href={edu.feature.href} target="_blank" rel="noopener noreferrer">
+              <Image src={img} alt={edu.feature.title} widths={[400, 800, 1200]} sizes="(max-width:760px) 100vw, 50vw" />
+            </a>
+          ))}
+        </div>
+        <figcaption>
+          {edu.feature.note}{' '}
+          <a href={edu.feature.href} target="_blank" rel="noopener noreferrer">Read the full feature →</a>
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  {edu.achievements && edu.achievements.length > 0 && (
+    <section class="wrap block" aria-labelledby="ach-h">
+      <h2 id="ach-h" class="section-h">Achievements</h2>
+      <ul class="courses">
+        {edu.achievements.map((a) => (
+          <li>
+            <span class="c-name">{a.title}</span>
+            <span class="c-prov">
+              {a.note}{' '}
+              {a.ig && <a href={a.ig} target="_blank" rel="noopener noreferrer">See on Instagram →</a>}
+              {a.link && <a href={a.link} target="_blank" rel="noopener noreferrer">{a.linkLabel ?? 'Read'} →</a>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="wrap block last" aria-labelledby="courses-h">
     <h2 id="courses-h" class="section-h">Other courses</h2>
     <ul class="courses">
@@ -41,6 +88,7 @@ import edu from '../../data/education.json';
       }
     </ul>
   </section>
+  <SectionNav current="education" />
 </Layout>
 
 <script>
@@ -67,6 +115,12 @@ import edu from '../../data/education.json';
   .school p { margin: 0; font-size: 16px; color: var(--ink-2); line-height: 1.5; }
 
   .section-h { margin: 0 0 20px; font-family: var(--serif); font-weight: 400; font-size: 40px; letter-spacing: -.02em; }
+
+  .feature { margin: 0; }
+  .feature-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .feature-pages a { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(30, 28, 24, .12); }
+  .feature-pages :global(img) { display: block; width: 100%; height: auto; }
+  .feature figcaption { margin-top: 16px; font-size: 16px; color: var(--ink-2); }
   .courses { list-style: none; margin: 0; padding: 0; max-width: 720px; }
   .courses li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 17px; }
   .c-name { font-weight: 700; }

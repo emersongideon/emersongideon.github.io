@@ -5,6 +5,7 @@ import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import Photo from '../../components/Photo.astro';
 import FbVideo from '../../components/FbVideo.astro';
 import LiteYouTube from '../../components/LiteYouTube.astro';
@@ -98,7 +99,9 @@ const places = data.places.map((p, i) => {
             <p class="tmeta">{p.when}, {p.region}</p>
             <p class="tblurb">[One line you'd say if someone asked how it was.]</p>
             <div class="tmedia">
-              {p.clip && 'fb' in p.clip && p.clip.fb && <FbVideo href={p.clip.fb} title={p.clip.title} />}
+              {p.clip && 'fb' in p.clip && p.clip.fb && (
+                <FbVideo href={p.clip.fb} title={p.clip.title} poster={'poster' in p.clip ? photo(p.clip.poster) : undefined} />
+              )}
               {p.clip && 'yt' in p.clip && (p.clip as any).yt && <LiteYouTube id={(p.clip as any).yt} title={p.clip.title} />}
               {(p.photos ?? []).map((f) => (
                 <Photo src={photo(f)} ratio="1/1" alt={`${p.name} photo`} widths={[300, 600]} sizes="(max-width:760px) 50vw, 170px" />
@@ -115,6 +118,7 @@ const places = data.places.map((p, i) => {
       }
     </div>
   </section>
+  <SectionNav current="countries" />
 </Layout>
 
 <style>

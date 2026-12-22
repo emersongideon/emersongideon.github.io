@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import LiteYouTube from '../../components/LiteYouTube.astro';
 import FbVideo from '../../components/FbVideo.astro';
 import FbPost from '../../components/FbPost.astro';
@@ -13,6 +14,7 @@ const banners = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 const bannerMeta = banners[`../../assets/hojiakbo/${hoj.banner}`]?.default;
+const photo = (file: string) => (file ? banners[`../../assets/hojiakbo/${file}`]?.default : undefined);
 
 const favourites = hoj.favourites.filter((v) => v.id);
 const stats = Object.entries(hoj.stats);
@@ -86,7 +88,7 @@ const stats = Object.entries(hoj.stats);
             if ('fb' in f && f.fb) {
               return (
                 <figure class="feat-vid">
-                  <FbVideo href={f.fb} title={f.title} />
+                  <FbVideo href={f.fb} title={f.title} poster={'poster' in f ? photo(f.poster) : undefined} />
                   <figcaption><span class="feat-src">{f.source}</span> {f.title}</figcaption>
                 </figure>
               );
@@ -121,6 +123,7 @@ const stats = Object.entries(hoj.stats);
       <p class="memory-years">{hoj.memory.years}</p>
     </div>
   </section>
+  <SectionNav current="hojiakbo" />
 </Layout>
 
 <style>

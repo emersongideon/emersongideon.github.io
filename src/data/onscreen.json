@@ -1,0 +1,24 @@
+{
+  "_note": "Renamed from Calefare to cover all on-camera / creator work. Videos: YouTube ids. IG ads: post urls.",
+  "tagline": "Calefare work, content creation, and the odd video.",
+  "calefare": {
+    "blurb": "Ads, shows, and a lot of walking past the camera on cue.",
+    "videos": [
+      { "yt": "j0FJGfNuANs", "title": "Dating show", "year": "[YYYY]", "me": "me at [0:12]", "start": 0 }
+    ],
+    "instagram": [
+      { "url": "https://www.instagram.com/p/DZUWLLlgBgK/", "title": "Albatross HOHO Speedboat Adventures", "note": "Ad, Singapore's Southern Islands" },
+      { "url": "https://www.instagram.com/reel/DRJ0h-dElV5/", "title": "Aliwal Chess Club", "note": "Ad for their chess meet" },
+      { "url": "https://www.instagram.com/p/CEN6akin8Ha/", "title": "Ola Beach Club", "note": "Ad, Sentosa" }
+    ]
+  },
+  "seeksophie": {
+    "blurb": "I make content for SeekSophie, not as a job, just as a creator.",
+    "link": "https://www.instagram.com/seeksophie/",
+    "items": []
+  },
+  "exchange": {
+    "blurb": "I made exactly one video on exchange. Here it is.",
+    "yt": "-5JTR6OX9S0"
+  }
+}

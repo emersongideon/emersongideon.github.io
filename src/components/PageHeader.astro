@@ -17,16 +17,22 @@ const { crumbs, copyLink = true } = Astro.props;
 
 <header class="page-head-bar" id="page-head-bar">
   <div class="page-head wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      {
-        crumbs.map((c, i) => (
-          <>
-            {c.href !== undefined ? <a href={url(c.href)}>{c.label}</a> : <span>{c.label}</span>}
-            {i < crumbs.length - 1 && <span class="sep" aria-hidden="true">/</span>}
-          </>
-        ))
-      }
-    </nav>
+    <div class="head-left">
+      <a class="back-btn" href={url('')} aria-label="Back to the room">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Back
+      </a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {
+          crumbs.map((c, i) => (
+            <>
+              {c.href !== undefined ? <a href={url(c.href)}>{c.label}</a> : <span>{c.label}</span>}
+              {i < crumbs.length - 1 && <span class="sep" aria-hidden="true">/</span>}
+            </>
+          ))
+        }
+      </nav>
+    </div>
     <div class="head-actions">
       <slot name="actions" />
       <SocialMenu />
@@ -57,6 +63,15 @@ const { crumbs, copyLink = true } = Astro.props;
     padding-top: 16px;
     padding-bottom: 16px;
   }
+  .head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 44px; padding: 0 16px 0 12px;
+    border-radius: 999px; background: var(--ink); color: var(--surface);
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .back-btn svg { width: 18px; height: 18px; }
+  .back-btn:hover { background: #000; color: var(--surface); }
   .crumbs {
     font-family: var(--mono);
     font-size: 14px;

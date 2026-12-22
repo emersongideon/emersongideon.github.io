@@ -1,8 +1,10 @@
 ---
 import Layout from '../../components/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import Photo from '../../components/Photo.astro';
 import FbVideo from '../../components/FbVideo.astro';
+import LiteYouTube from '../../components/LiteYouTube.astro';
 import sports from '../../data/sports.json';
 
 const glob = import.meta.glob<{ default: ImageMetadata }>(
@@ -31,7 +33,7 @@ const featureImg = photo(sports.feature.image);
       </div>
       <span class="mag-badge" aria-hidden="true">{sports.feature.issue}</span>
       <figcaption>
-        {sports.feature.caption}
+        {sports.feature.caption}{' '}
         <a href={sports.feature.href} target="_blank" rel="noopener noreferrer">Read the feature</a>
       </figcaption>
     </figure>
@@ -85,6 +87,45 @@ const featureImg = photo(sports.feature.image);
     </div>
   </section>
 
+  {sports.dance && (
+    <section class="wrap block" aria-labelledby="dance-h">
+      <div class="sport-head">
+        <div>
+          <h2 id="dance-h" class="big">Dance</h2>
+          <p class="sub">{sports.dance.subtitle}</p>
+        </div>
+      </div>
+      <div class="dance-grid">
+        {sports.dance.videos.map((v) => (
+          <figure class="dance-vid">
+            <LiteYouTube id={v.yt} title={v.title} />
+            <figcaption>{v.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sports.hyrox && (
+    <section class="wrap block" aria-labelledby="hyrox-h">
+      <div class="sport-head">
+        <div>
+          <h2 id="hyrox-h" class="big">Hyrox</h2>
+          <p class="sub">{sports.hyrox.subtitle}</p>
+        </div>
+      </div>
+      <div class="hyrox-grid">
+        {sports.hyrox.races.map((r, i) => (
+          <article class="race">
+            <span class="race-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{r.title}</h3>
+            <p>{r.note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section class="wrap block last" aria-labelledby="played-h">
     <h2 id="played-h" class="section-h">Everything else I've played</h2>
     <div class="other-grid">
@@ -92,7 +133,7 @@ const featureImg = photo(sports.feature.image);
         sports.other.map((o) =>
           'clip' in o && o.clip ? (
             <figure class="other other-vid">
-              <FbVideo href={o.clip} title={o.sport} />
+              <FbVideo href={o.clip} title={o.sport} poster={'clipPoster' in o ? photo(o.clipPoster) : undefined} />
               <figcaption class="vid-cap">
                 <span class="o-sport">{o.sport}</span> <span class="o-detail">{o.detail}</span>
               </figcaption>
@@ -110,6 +151,7 @@ const featureImg = photo(sports.feature.image);
       }
     </div>
   </section>
+  <SectionNav current="sports" />
 </Layout>
 
 <style>
@@ -154,6 +196,17 @@ const featureImg = photo(sports.feature.image);
   .other figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 20px 16px; background: linear-gradient(to top, rgba(12, 12, 14, .78), rgba(12, 12, 14, 0)); color: var(--dark-ink); }
   .o-sport { font-size: 22px; font-weight: 900; }
   .o-detail { font-family: var(--serif); font-size: 16px; color: rgba(255, 255, 255, .82); }
+
+  .hyrox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .race { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+  .race-num { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+  .race h3 { margin: 10px 0 0; font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
+  .race p { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+
+  .dance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .dance-vid { margin: 0; }
+  .dance-vid :global(.lyt) { border-radius: 18px; }
+  .dance-vid figcaption { margin-top: 10px; font-size: 16px; font-weight: 600; }
 
   .other-vid { position: static; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
   .other-vid :global(.fbv) { border-radius: 18px; }
