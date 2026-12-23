@@ -15,6 +15,5 @@
     { "id": "hojiakbo", "builder": "cup", "pos": [3, 6], "half": [0.7, 0.7] },
     { "id": "work", "builder": "deskpc", "pos": [-2.5, -6.5], "half": [1.8, 1.0] },
     { "id": "education", "builder": "books", "pos": [4, -6.5], "half": [1.1, 0.8] }
-  ],
-  "locked": { "builder": "door", "pos": [-9.5, -5], "label": "??? (coming later)" }
+  ]
 }
